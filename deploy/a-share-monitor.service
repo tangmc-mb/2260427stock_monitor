@@ -1,0 +1,14 @@
+[Unit]
+Description=A Share Monitor
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/a-share-monitor
+ExecStart=/usr/bin/node /opt/a-share-monitor/src/server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+{
+  "name": "a-share-monitor",
+  "version": "1.0.0",
+  "description": "A-share stop-profit and stop-loss monitor with PushPlus alerts",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js",
+    "build:launcher": "powershell -ExecutionPolicy Bypass -File scripts/build-launcher.ps1"
+  },
+  "keywords": [
+    "a-share",
+    "stock",
+    "monitor",
+    "pushplus"
+  ],
+  "license": "MIT"
+}

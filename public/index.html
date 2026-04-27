@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A股止盈止损监控</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">A-share Monitor</p>
+          <h1>A股止盈止损监控</h1>
+          <p class="subtitle">
+            在本地页面维护持仓，程序按交易时段自动检测，命中阈值后通过 PushPlus 推送到微信。
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="stat">
+            <span>轮询频率</span>
+            <strong id="pollInterval">-</strong>
+          </div>
+          <div class="stat">
+            <span>PushPlus</span>
+            <strong id="tokenStatus">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Positions</p>
+            <h2>持仓配置</h2>
+          </div>
+          <div class="actions">
+            <button id="addRowButton" class="secondary">新增一行</button>
+            <button id="testPushButton" class="secondary">测试推送</button>
+            <button id="saveButton">保存配置</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>启用</th>
+                <th>股票代码</th>
+                <th>股票名称</th>
+                <th>成本价</th>
+                <th>持仓数量</th>
+                <th>止盈价</th>
+                <th>止损价</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="positionsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Bulk Import</p>
+            <h2>批量添加股票</h2>
+          </div>
+          <button id="bulkImportButton" class="secondary">批量加入表格</button>
+        </div>
+        <p class="subtitle">
+          每行一只股票，格式：代码,名称,成本价,持仓数量,止盈价,止损价。支持英文逗号、中文逗号或制表符分隔。
+        </p>
+        <textarea
+          id="bulkInput"
+          class="bulk-input"
+          placeholder="600519,贵州茅台,1680,100,1810,1600&#10;300750,宁德时代,210,200,235,198"
+        ></textarea>
+      </section>
+
+      <section class="card grid-two">
+        <div>
+          <div class="section-header tight">
+            <div>
+              <p class="eyebrow">Status</p>
+              <h2>运行状态</h2>
+            </div>
+            <button id="runNowButton" class="secondary">立即检测一次</button>
+          </div>
+          <dl class="status-list">
+            <div>
+              <dt>最后运行</dt>
+              <dd id="lastRunAt">-</dd>
+            </div>
+            <div>
+              <dt>最后成功</dt>
+              <dd id="lastSuccessAt">-</dd>
+            </div>
+            <div>
+              <dt>下次运行</dt>
+              <dd id="nextRunAt">-</dd>
+            </div>
+            <div>
+              <dt>最近错误</dt>
+              <dd id="lastError">-</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <p class="eyebrow">Latest Snapshot</p>
+          <h2>最近检测结果</h2>
+          <div id="snapshotList" class="snapshot-list"></div>
+        </div>
+      </section>
+
+      <section class="card tips">
+        <p class="eyebrow">Notes</p>
+        <h2>当前首版需要注意的点</h2>
+        <ul>
+          <li>首版止盈止损按“价格阈值”判断，不是按涨跌幅百分比判断。</li>
+          <li>5 分钟轮询适合提醒，不适合捕捉盘中一闪而过的瞬时触发。</li>
+          <li>免费行情源稳定性不如正式付费源，后面如果你要更稳，可以再切换。</li>
+          <li>PushPlus token 单独放在 `.env`，页面不会显示 token 内容。</li>
+        </ul>
+      </section>
+    </main>
+
+    <template id="rowTemplate">
+      <tr>
+        <td><input data-field="enabled" type="checkbox" /></td>
+        <td><input data-field="code" type="text" maxlength="6" placeholder="600519" /></td>
+        <td><input data-field="name" type="text" placeholder="贵州茅台" /></td>
+        <td><input data-field="costPrice" type="number" step="0.01" placeholder="1680" /></td>
+        <td><input data-field="quantity" type="number" step="1" placeholder="100" /></td>
+        <td><input data-field="takeProfitPrice" type="number" step="0.01" placeholder="1810" /></td>
+        <td><input data-field="stopLossPrice" type="number" step="0.01" placeholder="1600" /></td>
+        <td><button class="danger" data-action="remove">删除</button></td>
+      </tr>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

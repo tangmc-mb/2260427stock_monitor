@@ -1,0 +1,22 @@
+{
+  "positions": [
+    {
+      "code": "600519",
+      "name": "Sample SH Stock",
+      "costPrice": 1680,
+      "quantity": 100,
+      "takeProfitPrice": 1810,
+      "stopLossPrice": 1600,
+      "enabled": false
+    },
+    {
+      "code": "300750",
+      "name": "Sample SZ Stock",
+      "costPrice": 210,
+      "quantity": 200,
+      "takeProfitPrice": 235,
+      "stopLossPrice": 198,
+      "enabled": false
+    }
+  ]
+}
